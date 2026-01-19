@@ -1,0 +1,48 @@
+{% extends "main.html" %}
+{% block content %}    
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    
+        <h2>Products</h2>
+        <div class="header">
+            <div class="cart">
+                <a href="{% url 'cartpage' %}">
+                    <img src="{% static 'images/cart.jpg' %}"  alt="Cart" width="50" height="50"/>
+                </a>
+                {% if cartcnt > 0 %}
+                    <span class="cart-count">{{cartcnt}}</span>
+                {% endif %}
+            </div>
+        </div>
+    
+    <ul>
+        <table>
+        {% for prod in productslist %}
+        <form method="post">
+            {% csrf_token %}
+            <tr>
+                <td>
+                    <img src="{{ prod.prod_image.url }}" width="150" height="150"/>
+                </td>
+                <td>
+                    {{ prod.prod_name }} - {{ prod.price }}      
+                    <input type="hidden" value="{{ prod.id }}" name="prod_id"/>
+                    Quantity: <input type="number" name="quantity"/>              
+                    <button type="submit">Add</button>
+
+                    <!-- {% if errors and errors.prod_id == prod.id %}
+                        <p>{{ errors.message }} </p>
+                    {% endif %} -->
+                    {% if errors.prod_id == prod.id %}
+                        <p style="color:red;">{{ errors.message }}</p>
+                    {% endif %}
+                </td>                
+            </tr>
+        </form>
+        {% empty %}
+             No products to show
+        {% endfor%}
+        </table>
+    </ul>
+
+{% endblock content%}

@@ -1,0 +1,23 @@
+<tr id="cart-item-{{ cartitem.id }}">
+    <td>
+        <img src="{{ cartitem.product.prod_image.url }}" width="150" height="150" />
+    </td>
+    <td>
+        <!-- <p> -->
+            {{ cartitem.product.prod_name }} - {{ cartitem.product.price }}
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" value="{{ cartitem.id }}" name="cart_id" />
+                <button type="submit" class="delete-btn">&times;</button>
+            </form>
+            <form method="POST" hx-post="{% url 'updateqtychange' cartitem.id %}" hx-target="#cart-item-{{ cartitem.id }}"
+                hx-trigger="change" hx-swap="outerHTML">
+                {% csrf_token %}
+                Quantity: <input type="number" name="quantity" value="{{ cartitem.quantity }}" min="1" />
+            </form>
+            {% if error %}
+            <p style="color:red;">{{ error }}</p>
+            {% endif %}
+        <!-- </p> -->
+    </td>
+</tr>

@@ -1,0 +1,39 @@
+
+.header {
+  display: flex;
+  justify-content: flex-end;  /* moves cart to the right */
+  padding: 10px 20px;
+}
+
+.cart {
+  position: relative;
+  display: inline-block;
+}
+
+.cart-count {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: red;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  width: 20px;
+  height: 20px;
+  text-align: center;
+  border-radius: 50%;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: red;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.delete-btn:hover {
+  color: darkred;
+  transform: scale(1.2);
+}

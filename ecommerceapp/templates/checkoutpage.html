@@ -1,0 +1,14 @@
+
+
+
+{% extends "main.html" %}
+{% block content %}
+<form method="POST">
+    {% csrf_token %}
+        Full Name:<input type="text" name="fullname"><br><br>
+        Address:<input type="text" name="address"><br><br>
+        City:<input type="text" name="city"><br><br><br><br>
+        <button type="submit">Place Order</button><br>
+</form>
+
+{% endblock content%}

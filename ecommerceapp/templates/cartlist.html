@@ -1,0 +1,32 @@
+{% extends "main.html" %}
+{% block content %}
+{% load static %}
+<script src="https://unpkg.com/htmx.org@1.9.10"></script>
+<html>
+<body>
+  <table>
+    {% for cartitem in cartitems %}
+    {% include 'partialcartrow.html' %}
+    {% empty %}
+    No products to show
+    {% endfor%}    
+  </table>
+  <form method="GET" action="{% url 'checkoutpage' %}">
+      {% csrf_token %}
+      <button type="submit">Checkout</button>
+  </form>  
+  <div id="cart-total" hx-swap-oob="true">
+    {% include 'partialcarttotal.html' %}
+  </div>
+  <!-- HTMX trigger script -->
+  <script>
+    document.body.addEventListener('htmx:afterSwap', (evt) => {
+      if (evt.detail.xhr.getResponseHeader("HX-Trigger") === "update-total") {
+        htmx.ajax('GET', "{% url 'updatetotal_onchangeqty' %}", '#cart-total')
+      }
+    })
+  </script>
+</body>
+
+</html>
+{% endblock content%}
